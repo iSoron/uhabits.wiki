@@ -35,4 +35,6 @@ This repository uses the [git-flow branching model][gitflow]. Basically, there a
 
 Before you start developing a new feature for the app, it is strongly recommended that you search the Isse Tracker first. Maybe the feature has been discussed before, and maybe it has been decided that it falls outside of the scope of the app. If you do not find anything, then consider creating an issue yourself, to discuss the feature that you are proposing, and to let other developers know that there is someone working on it.
 
+If you would like to contribute with something, but are out of ideas, there are usually several open issues on the Issue Tracker that you can pick to work on. Tasks that are easier to implement have the green label *small-task*.
+
 [gitflow]: http://nvie.com/posts/a-successful-git-branching-model/
