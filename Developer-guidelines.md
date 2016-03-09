@@ -31,4 +31,8 @@ Even though a description is not required when creating a pull request, it is hi
 
 This repository uses the [git-flow branching model][gitflow]. Basically, there are two main branches, `dev` and `master`. All the development takes place in the `dev` branch. After all the new features have been implemented and tested, they are merged into the `master` branch and a new version of the app is released. Therefore, you should submit your pull requests against the dev branch.
 
+## Features
+
+Before you start developing a new feature for the app, it is strongly recommended that you search the Isse Tracker first. Maybe the feature has been discussed before, and maybe it has been decided that it falls outside of the scope of the app. If you do not find anything, then consider creating an issue yourself, to discuss the feature that you are proposing, and to let other developers know that there is someone working on it.
+
 [gitflow]: http://nvie.com/posts/a-successful-git-branching-model/
