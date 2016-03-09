@@ -7,3 +7,11 @@ If you have a negative habit that you want to break, it is probably a better ide
 #### How can I put checkmarks in past days?
 
 As of version 1.2.0, the app does not allow you to edit the past. This will change with the next version, to be released soon. As a workaround, by putting your phone in landscape mode, you can view and edit a few additional days.
+
+#### How can I see the statistics page for a certain page?
+
+Just tap on the name of the habit.
+
+#### How can I reorder the habits?
+
+First, press-and-hold the name of a habit for a second. Then, when it becomes selected, just drag it to the desired place, without lifting your finger.
