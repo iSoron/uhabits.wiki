@@ -4,11 +4,15 @@
 
 If you have a negative habit that you want to break, it is probably a better idea to rephrase it in a positive way. For example, instead of having the bad habit "Did you smoke today?" you could have the good habit "Did you have a smoke-free day today?". Another example, instead of "Did you eat junk food today?" you could have "Did you eat healthy today?". In this way, every time you open the app to put a checkmark, you are rewarding yourself for some good behaviour, instead of getting punished.
 
+#### How can I specify that a habit should be performed on certain days of the week?
+
+You do not need to specify this. The app will figure it out by itself. You just need to specify how many times would you like to repeat the habit in a certain interval of time. For example, if you want to repeat a certain habit every Monday and Friday, simply specify that you want to repeat the habit 2 times in 7 days, and then keep practicing your habit. If, during your first week, you indeed perform your habit on Monday and Friday, the app will automatically add a checkmark on the following Saturday and Sunday. As long as you keep your routine, the checkmarks should appear automatically on the correct days.
+
 #### How can I put checkmarks in past days?
 
 As of version 1.2.0, the app does not allow you to edit the past. This will change with the next version, to be released soon. As a workaround, by putting your phone in landscape mode, you can view and edit a few additional days.
 
-#### How can I see the statistics page for a certain page?
+#### How can I see the statistics page for a certain habit?
 
 Just tap on the name of the habit.
 
