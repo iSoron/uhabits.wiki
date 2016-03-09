@@ -9,3 +9,4 @@ Loop Habit Tracker is an open-source Android app that helps you build habits and
 ### Developer Guides
 
 * [[Developer guidelines]]
+* [[FAQ for developers]]
