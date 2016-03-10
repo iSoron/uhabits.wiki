@@ -1,8 +1,8 @@
 # Frequently Asked Questions
 
-#### How can I track bad habits that I want to break?
+#### How can I track bad habits I want to break?
 
-If you have a negative habit that you want to break, it is probably a better idea to rephrase it in a positive way. For example, instead of having the bad habit "Did you smoke today?" you could have the good habit "Did you have a smoke-free day today?". Another example, instead of "Did you eat junk food today?" you could have "Did you eat healthy today?". In this way, every time you open the app to put a checkmark, you are rewarding yourself for some good behaviour, instead of getting punished.
+If you have a negative habit you want to break, it is probably a better idea to rephrase it in a positive way. For example, instead of having the bad habit "Did you smoke today?" you could have the good habit "Did you have a smoke-free day today?". Another example, instead of "Did you eat junk food today?" you could have "Did you eat healthy today?". In this way, every time you open the app to put a checkmark, you are rewarding yourself for some good behaviour, instead of getting punished.
 
 #### How can I specify that a habit should be performed on certain days of the week?
 
