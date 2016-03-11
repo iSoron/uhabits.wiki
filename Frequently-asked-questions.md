@@ -19,3 +19,7 @@ Just tap on the name of the habit.
 #### How can I reorder the habits?
 
 First, press-and-hold the name of a habit for a second. Then, when it becomes selected, just drag it to the desired place, without lifting your finger.
+
+#### When I am creating a new habit, what am I supposed to write on the "question" field?
+
+The question field is a place where you can specify more clearly the requirements for the habit. For example, while the title of your habit might say "Meditate", the question might ask "Did you meditate for at least 10 minutes this morning?". This question appears on the reminders.
