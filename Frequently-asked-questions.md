@@ -23,3 +23,7 @@ First, press-and-hold the name of a habit for a second. Then, when it becomes se
 #### When I am creating a new habit, what am I supposed to write on the "question" field?
 
 The question field is a place where you can specify more clearly the requirements for the habit. For example, while the title of your habit might say "Meditate", the question might ask "Did you meditate for at least 10 minutes this morning?". This question appears on the reminders.
+
+#### How can I export my data?
+
+To export your data, open the main screen of the app, press-and-hold on the name of a habit, then select the option "Export data" from the menu. You can also export data from multiple habits simultaneously. The data will be exported as a ZIP archive, containing individual comma-separated files for each habit, which can be opened with any modern spreadsheet software, such as Microsoft Excel or OpenOffice Calc.
