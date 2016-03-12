@@ -10,7 +10,7 @@ You do not need to specify this. The app will figure it out by itself. You just 
 
 #### How can I put checkmarks in past days?
 
-As of version 1.2.0, the app does not allow you to edit the past. This will change with the next version, to be released soon. As a workaround, by putting your phone in landscape mode, you can view and edit a few additional days.
+To put checkmarks in the past, open the statistics page for a certain habit, scroll down to the "History" section and press the button "Edit" located under the calendar. Then, tap on the days to check or uncheck. You can also scroll sideways to change days further back in time. This feature has been available since version 1.3.0.
 
 #### How can I see the statistics page for a certain habit?
 
