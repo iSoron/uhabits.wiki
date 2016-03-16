@@ -27,3 +27,8 @@ The question field is a place where you can specify more clearly the requirement
 #### How can I export my data?
 
 To export your data, open the main screen of the app, press-and-hold on the name of a habit, then select the option "Export data" from the menu. You can also export data from multiple habits simultaneously. The data will be exported as a ZIP archive, containing individual comma-separated files for each habit, which can be opened with any modern spreadsheet software, such as Microsoft Excel or OpenOffice Calc.
+
+#### If I factory-reset my phone, will I lose all my data?
+
+Loop supports Android's native backup service: if you have backups activated in your phone settings (Settings / Backup & Restore / Back up my data), it should periodically save a copy of your data in the cloud automatically. The data will be restored in case you factory-reset your phone or activate a new device. That being said, if you want to make sure that your data is safely backed up, it is still recommended that you use a specialized backup utility, such as Titanium Backup. You can also export your data manually, by long-pressing multiple habits, then selecting "export data" on the menu. At the moment, there is no way to import the data, but this is a planned feature. See the previous question for more details.
+
