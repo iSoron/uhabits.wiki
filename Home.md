@@ -2,9 +2,11 @@
 
 ### User Guides
 
-* [[Frequently asked questions]]
+* [Frequently asked questions][faq]
 
 ### Developer Guides
 
 * [[Developer guidelines]]
 * [[FAQ for developers]]
+
+[faq]: http://loophabits.org/faq.html
