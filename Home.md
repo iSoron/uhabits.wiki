@@ -8,6 +8,7 @@
 
 * [[Developer guidelines]]
 * [[Application architecture]]
+* [[Code style guidelines]]
 * [[FAQ for developers]]
 
 [faq]: http://loophabits.org/faq.html
