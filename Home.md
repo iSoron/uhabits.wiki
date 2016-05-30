@@ -7,6 +7,7 @@
 ### Developer Guides
 
 * [[Developer guidelines]]
+* [[Application architecture]]
 * [[FAQ for developers]]
 
 [faq]: http://loophabits.org/faq.html
