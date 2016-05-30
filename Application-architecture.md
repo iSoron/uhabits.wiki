@@ -1,4 +1,4 @@
-# Application Architecture (draft)
+##### (This page is still a draft)
 
 Loop Habit Tracker is currently being refactored to follow the Model-View-Controller (MVC) architectural pattern. In this architecture, the application is divided into three layers, with the following responsabilities:
 
