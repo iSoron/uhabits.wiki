@@ -18,5 +18,5 @@ Methods should be short, self-documented and not nested very deeply. In general,
 
 ## Null pointer exceptions
 
-Unexpected things being null is probably the most frequent source of crashes on the app. Because of that, any new code **must** use the `@Nullable` and `@NonNull` annotations anywhere possible. That is, every non-primitive field in every class, as well as every non-primitive parameter in every method, must be marked either as `@Nullable` or as `@NonNull`. When using external libraries and framework calls, it should be assumed that everything returned or provided is `@Nullable`, unless the explicitly documented otherwise. Pull requests adding null checks to old code are very welcome.
+Unexpected things being null is probably the most frequent source of crashes on the app. Because of that, any new code **must** use the `@Nullable` and `@NonNull` annotations anywhere possible. That is, every non-primitive field in every class, as well as every non-primitive parameter in every method, must be marked either as `@Nullable` or as `@NonNull`. When using external libraries and framework calls, it should be assumed that everything returned or provided is `@Nullable`, unless explicitly documented otherwise. Pull requests adding null checks to old code are very welcome.
 
