@@ -21,8 +21,6 @@
 
 * Each view is associated with a controller. Whenever a low-level event, such as a mouse click, is sent by system to one the views, the view should forward that event to the controller.
 
-* The controller is subscribed to the topmost view in the view hierarchy, and receives very high-level events from it, describing the actions that the user wants to perform. For example, after the user completes the form for adding a new habit and clicks the submit button, the topmost view should emit `onAddHabit(Habit habit)` to the controller. Note that the controller never receives low-level events such as mouse clicks.
-
 * Views are not allowed to make any changes to the models, under any circumstances.
 
 * Since views contain Android code and need a `Context` to get instantiated, they can only be tested via instrumented tests. The bulk of view tests consist in rendering the view with different data, then comparing its graphical output against some pre-rendered image.
