@@ -27,7 +27,7 @@
 
 ### Controllers
 
-* In some documents, the controllers are described as the "glue" between the models and the views, or as the middleman. This is inaccurate. View can read from the models directly, and models can notify views directly. If the controllers were to be removed, the application would still work, but would become read-only.
+* In some documents, the controllers are described as the "glue" between the models and the views, or as the middleman. This is inaccurate. The views can read from the models directly, and the models can notify the views directly. If the controllers were to be removed, the application would still work, but would become read-only.
 
 * Controllers receive low-level events from the views and propagate higher-level events to their listeners. For example, if the system sends an `onClick` event to a `CheckmarkButtonView`, the view would then forward this event to `CheckmarkButtonController`, and the controller would then emit `onCheckmarkToggled` to its listeners after checking that the click was indeed valid.
 
