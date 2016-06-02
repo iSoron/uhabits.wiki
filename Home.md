@@ -9,6 +9,7 @@
 * [[Developer guidelines]]
 * [[Application architecture]]
 * [[Code style guidelines]]
+* [[Issue Tracker organization]]
 * [[FAQ for developers]]
 
 [faq]: http://loophabits.org/faq.html
