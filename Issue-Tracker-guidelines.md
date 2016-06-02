@@ -1,3 +1,5 @@
+This page describe how the issue tracker for Loop Habit Tracker is organized.
+
 ## Tags
 
 Every issue is assigned one or more tags, not only to to make them easier to find, but more importantly to indicate their status.
