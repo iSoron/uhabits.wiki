@@ -53,11 +53,14 @@ Loop Habit Tracker is currently being refactored to follow the Model-View-Contro
 
 ## Android Activities
 
-Activities have a large number of completely unrelated responsibilities, including:
+In Android, the class `Activity` has a large number of completely unrelated responsibilities, including, among others:
 
-1. Deciding what happens when the code starts running, when it gets suspended, when the system has low memory, etc. In a typical desktop application, this would correspond to the `main()` function, and to the signal handlers. Some `activities` callbacks related to this responsability are `onCreate`, `onDestroy` and `onLowMemory`.
-2. Creating a graphical window and deciding what is displayed inside of it. Related methods are `setContentView` and `getActionBar`.
-3. Receiving user input and deciding what to do with it. Some callbacks include `onOptionsItemSelected` and `onBackPressed`
+1. To decide what happens when the code starts running, when it gets suspended, when the system runs out of memory, etc. In a typical desktop application, this would correspond to the `main()` function, and to the signal handlers. See, for example, the callbacks `onCreate`, `onDestroy` and `onLowMemory`.
+2. To create a graphical window and to decide what is displayed inside of it. See methods such as `setContentView` and `findViewById`.
+3. To receive user input through various means and to decide what to do with it. See, for example, the callbacks `onOptionsItemSelected` and `onBackPressed`.
+4. To make requests to the system and to process the system's response. See, for example, `onRequestPermissionResult` and `getSystemService`.
+
+For this reason, Activities are very prone to getting bloated with code from all three MVC layers, and to become God objects. In fact, it is not rare to see the same activity accessing the database, handling user input, modifying views and handling permissions. To avoid this, in our architecture, Activities are responsible **only** for managing the lifecycle of the application. Every other responsibility is delegated to other classes.
 
 [1]: https://en.wikipedia.org/wiki/Observer_pattern
 [2]: https://en.wikipedia.org/wiki/Command_pattern
