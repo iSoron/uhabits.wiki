@@ -48,7 +48,7 @@ Loop Habit Tracker is currently being refactored to follow the Model-View-Contro
 
 * Collections of models are first-class. For example, a list of `Checkmark` objects is not simply `LinkedList<Checkmark>`, but an actual instance of the class `CheckmarkList`. In this way, behaviors and algorithms related to the collection of models have a proper place to live.
 
-* Besides business classes, such as `Habit`, `Repetition` and `Checkmark`, the model layer also includes classes whose responsibility are, for example, to load the data from the database and cache it in memory (`HabitCardListCache`) or to transform the data in order to make it more easy for a view to consume it (`HabitCardListAdapter`).
+* Besides business classes, such as `Habit`, `Repetition` and `Checkmark`, the model layer also includes classes whose responsibilities are, for example, to load the data from the database and cache it in memory (`HabitCardListCache`) or to transform the data in order to make it more easy for a view to consume it (`HabitCardListAdapter`).
 
 
 ## Android Activities
