@@ -1,7 +1,6 @@
 # This page is still a draft!
 ***
 
-
 # User Interface
 
 Loop Habit Tracker is currently being refactored to follow the Model-View-Controller (MVC) architectural pattern. In this architecture, the user interface is divided into three layers, with the following responsibilities:
@@ -50,8 +49,9 @@ Loop Habit Tracker is currently being refactored to follow the Model-View-Contro
 
 * Besides business classes, such as `Habit`, `Repetition` and `Checkmark`, the model layer also includes classes whose responsibilities are, for example, to load the data from the database and cache it in memory (`HabitCardListCache`) or to transform the data in order to make it more easy for a view to consume it (`HabitCardListAdapter`).
 
+## Android-specific stuff
 
-## Android Activities
+### Android Activities
 
 In Android, the class `Activity` has a large number of completely unrelated responsibilities, including, among others:
 
@@ -61,6 +61,12 @@ In Android, the class `Activity` has a large number of completely unrelated resp
 4. To make requests to the system and to process the system's response. See, for example, `onRequestPermissionResult` and `getSystemService`.
 
 For this reason, Activities are very prone to getting bloated with code from all three MVC layers, and to become God objects. In fact, it is not rare to see the same activity accessing the database, handling user input, modifying views and handling permissions. To avoid this, in our architecture, Activities are responsible **only** for managing the lifecycle of the application. Every other responsibility is delegated to other classes.
+
+### Fragments
+
+Fragments introduce a whole new level of complexity to the application lifecycle, while not providing any functionality that is not already available from custom views and activities. For this reason, Loop is being refactored not use them.
+
+###
 
 [1]: https://en.wikipedia.org/wiki/Observer_pattern
 [2]: https://en.wikipedia.org/wiki/Command_pattern
