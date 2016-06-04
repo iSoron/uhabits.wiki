@@ -3,19 +3,19 @@
 
 # User Interface
 
-Loop Habit Tracker is currently being refactored to follow the Model-View-Controller (MVC) architectural pattern. In this architecture, the user interface is divided into three layers, with the following responsibilities:
+The user interface is currently being refactored to follow the Model-View-Controller (MVC) architectural pattern. In this architecture, code is divided into three layers, with the following responsibilities:
 
-- Models
-  - Encapsulate all low-level data structures and algorithms
-  - Save and retrieve data from the database
-- Views
-  - Provide a graphical representation of the models
-  - Update themselves whenever their associated models change
-  - Capture low-level events sent by the system (such as mouse clicks) and redirect them to the controllers
+- Model
+  - Encapsulates all low-level data structures and algorithms
+  - Saves and retrieves data from the database
+- View
+  - Provides a graphical representation of the models
+  - Updates itself whenever their associated models change
+  - Captures low-level events sent by the system (such as mouse clicks) and forwards them to the controller
 - Controllers
-  - Listen to events sent to them by the views, interpret these events, and emit higher-level events to their subscribers
-  - Instruct the models to modify themselves
-  - Call system functions
+  - Receives events sent by the views and emits higher-level events to its subscribers
+  - Instructs the models to modify themselves
+  - Calls system functions
 
 ## Layers
 
@@ -23,27 +23,29 @@ Loop Habit Tracker is currently being refactored to follow the Model-View-Contro
 
 * In this architecture, views are relatively smart. In particular, they do not rely on a presenter to update themselves (as is the case in MVP). Once a view is attached to a window and becomes visible to the user, the view is responsible for keeping itself up-to-date. This is done by using the [Observer pattern][1]. Upon getting attached to a window, the view subscribes to the models it relies on, and unsubscribes upon getting detached.
 
-* Each view is associated with a controller. Whenever a low-level event, such as a mouse click, is sent by system to one the views, the view forwards that event to the controller, without any kind of processing. In the original MVC, these events were sent to the controllers directly.
+* Each view is associated with a controller. Whenever a low-level event, such as a mouse click, is sent by system to the view, it simply forwards that event to the controller, without any kind of processing.
 
-* Views are not allowed to make any changes to the models, under any circumstances.
+* Views never make any changes to the models.
 
-* Views are [composable][3]. That is, each view is usually composed of many child views. Each of these child views have their own controllers. Since they have been instantiated by the parent view, however, they should not make any changes to the model. Only the topmost controllers, instantiated by the activity itself, can modify data.
+* Views are [composable][3]. That is, each view is usually composed of many child views. Each of these child views have their own controllers. Since these controllers have been instantiated by the parent view, however, they also do not modify the models. Only the topmost controllers, instantiated by the activity itself, modifies them.
 
-* Since views contain Android code and need a `Context` to get instantiated, they can only be tested via instrumented tests. Testing a view consists in rendering the view with different data, and then comparing its graphical output against some pre-rendered image.
+* Since views contain Android-specific code and need a `Context` to get instantiated, they can only be tested via instrumented tests. Testing a view consists in rendering it with different data, and then comparing its graphical output against some pre-rendered image.
 
 ### Controllers
 
-* In some documents, controllers are described as the "glue" between the models and the views, or as the middleman. This is inaccurate. The views can read from the models directly, and the models can notify the views directly. If the controllers were to be removed, the application would still work, but would become read-only. It would also not be possible to navigate between screen, or activate menu items.
+* In some documents, controllers are described as the "glue" between the models and the views, or as the middleman. This is not the case here. View read the models directly, and the models the views directly in case of any change. If the controllers were to be removed, the application would still work, but would become read-only. It would also not be possible to navigate between screen, and menu items would not work.
 
 * Controllers receive low-level events from the views and propagate higher-level events to their listeners. For example, if the system sends an `onClick` event to a `CheckmarkButtonView`, the view then forwards this event to `CheckmarkButtonController`, and that controller emits `onToggled` to its listeners, after checking that the click was indeed valid.
 
-* Controllers are allowed to make changes to the model, but they must do so by creating and executing a `Command`. Besides reducing duplication of business logic, the [Command pattern][2] makes the implementation of many features much easier. For example, multi-level undo. Commands can also be sent across the network, to allow for multi-device sync.
+* Controllers do not contain any Android-specific code, therefore they can be unit tested on the JVM. Testing a controller usually involves: (1) registering a mock listener, (2) sending low level events to the controller and (3) verifying that the mock received a high-level event.
 
-* Controllers do not contain any Android-specific code, and therefore are unit-testable.
+* Controllers make changes to the model, but always do so by creating and executing a `Command`. Besides reducing duplication of business logic, the [Command pattern][2] makes the implementation of many complex features much easier. Multi-level undo is one example. Commands can also be sent across the network, allowing for multi-device sync. Commands are executed by a singleton instance of CommandRunner, which is injected in each controller using dependency injection.
+
+* For controllers that run commands, the unit test should also verify that the desired command was given to the CommandRunner. In JVM unit tests, the singleton instance of CommandRunner injected into the controllers actually a mock, so this can be done easily.
 
 ### Models
 
-* Models are at the bottom of the hierarchy and should not know anything about Views or Controllers.
+* Models are at the bottom of the hierarchy and do not know anything about Views or Controllers.
 
 * Collections of models are first-class. For example, a list of `Checkmark` objects is not simply `LinkedList<Checkmark>`, but an actual instance of the class `CheckmarkList`. In this way, behaviors and algorithms related to the collection of models have a proper place to live.
 
