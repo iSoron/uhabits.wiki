@@ -62,7 +62,7 @@ In Android, the class `Activity` has a large number of completely unrelated resp
 3. To receive user input through various means and to decide how to react. See, for example, the callbacks `onOptionsItemSelected` and `onBackPressed`.
 4. To make requests to the system and to process the responses. They also receive other events sent by the system, even when no request was made. See, for example, `onRequestPermissionResult`, `getSystemService` and `onLowMemory`.
 
-Because they have so many responsibilities, Activities are prone to keep growing over time until they become extremely complex. To avoid this, in our architecture, Activities are responsible **only** for managing the first responsibility on the list: managing the life-cycle of some piece of code. Every other responsibility is delegated to other classes. Handling the graphical window is managed by a `Screen`. Receiving and reacting to input is handled by a `Controller`. System messages and requests is handled by a `System`.
+Because they have so many responsibilities, Activities are prone to keep growing over time until they become extremely complex. To avoid this, in our architecture, Activities are responsible **only** for managing the first responsibility on the list: managing the life-cycle of some piece of code. Every other responsibility is delegated to other classes. The graphical window is managed by a `Screen`. Receiving and reacting to input is done by a `Controller`. System messages and requests are handled by a `System`.
 
 #### Screen
 
