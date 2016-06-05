@@ -41,7 +41,7 @@ The user interface is currently being refactored to follow the Model-View-Contro
 
 * Controllers make changes to the model, but always do so by creating and executing a `Command`. Besides reducing duplication of business logic, the [Command pattern][2] makes the implementation of many complex features much easier. Multi-level undo is one example. Commands can also be sent across the network, allowing for multi-device sync. Commands are executed by a singleton instance of CommandRunner, which is injected in each controller using dependency injection.
 
-* For controllers that run commands, the unit test should also verify that the desired command was given to the CommandRunner. In JVM unit tests, the singleton instance of CommandRunner injected into the controllers actually a mock, so this can be done easily.
+* For controllers that run commands, the unit test should also verify that the desired command was given to the CommandRunner. In JVM unit tests, the singleton instance of CommandRunner injected into the controllers is actually a mock, so this can be done easily.
 
 ### Models
 
@@ -51,25 +51,38 @@ The user interface is currently being refactored to follow the Model-View-Contro
 
 * Besides business classes, such as `Habit`, `Repetition` and `Checkmark`, the model layer also includes classes whose responsibilities are, for example, to load the data from the database and cache it in memory (`HabitCardListCache`) or to transform the data in order to make it more easy for a view to consume it (`HabitCardListAdapter`).
 
-## Android-specific stuff
+## Android Implementation
 
 ### Android Activities
 
 In Android, the class `Activity` has a large number of completely unrelated responsibilities, including, among others:
 
-1. To decide what happens when the code starts running, when it gets suspended, when the system runs out of memory, etc. In a typical desktop application, this would correspond to the `main()` function, and to the signal handlers. See, for example, the callbacks `onCreate`, `onDestroy` and `onLowMemory`.
-2. To create a graphical window and to decide what is displayed inside of it. See methods such as `setContentView` and `findViewById`.
-3. To receive user input through various means and to decide what to do with it. See, for example, the callbacks `onOptionsItemSelected` and `onBackPressed`.
-4. To make requests to the system and to process the system's response. See, for example, `onRequestPermissionResult` and `getSystemService`.
+1. To provide an [entry point][entrypoint] for some piece of code in the application, and to route requests from the system to suspend, resume or terminate that piece of code. See, for example, the callbacks `onCreate` and `onDestroy`. In a typical desktop application, this would correspond to the `main()` function, and to the signal handlers. 
+2. To create a graphical window and to decide what is displayed inside of it. See, for example, the methods `setContentView` and `findViewById`.
+3. To receive user input through various means and to decide how to react. See, for example, the callbacks `onOptionsItemSelected` and `onBackPressed`.
+4. To make requests to the system and to process the responses. They also receive other events sent by the system, even when no request was made. See, for example, `onRequestPermissionResult`, `getSystemService` and `onLowMemory`.
 
-For this reason, Activities are very prone to getting bloated with code from all three MVC layers, and to become God objects. In fact, it is not rare to see the same activity accessing the database, handling user input, modifying views and handling permissions. To avoid this, in our architecture, Activities are responsible **only** for managing the lifecycle of the application. Every other responsibility is delegated to other classes.
+Because they have so many responsibilities, Activities are prone to keep growing over time until they become extremely complex. To avoid this, in our architecture, Activities are responsible **only** for managing the first responsibility on the list: managing the life-cycle of some piece of code. Every other responsibility is delegated to other classes. Handling the graphical window is managed by a `Screen`. Receiving and reacting to input is handled by a `Controller`. System messages and requests is handled by a `System`.
+
+#### Screen
+
+- A screen decides what should be rendered on the activity. That is, the screen calls the method `setContentView`. Since the topmost view contains many special elements that are useful for the controllers, such as toolbars and progress bars, it inherits from the abstract class `BaseRootView`. This class provides accessors to these widgets, and also hides some nasty implementation details, such as drawing the toolbar shadow correctly on any version of Android.
+
+- A screen also decides what object should create and handle the options menu. This object inherits from `BaseMenu` and can be considered a controller. When the activity receives events such as `onCreateOptionsMenu` and `onOptionsItemSelected`, it forwards these events to the menu.
+
+- A screen also decides when to start and finish a selection operation, and what object should handle the selection menu. In Android, when items are selected, the main toolbar is replaced by an alternative toolbar, which has an alternative menu. This involves the creation of an ActionMode and other things. The abstract class `BaseSelectionMenu` was created to hide all these details.
+
+- The abstract class `BaseScreen` implements the behavior described above. Every other screen on the application inherits from it, and has as little Android code as possible.
+
+#### Controller
+
+- The controller associated with an activity is just a POJO. There is no abstract class `BaseController`. The only controller-like events sent to activities that we care about are related to menus, but these have already been taken care of. We do not forward events such as `onKeyDown`, since we do not use them.
 
 ### Fragments
 
 Fragments introduce a whole new level of complexity to the application lifecycle, while not providing any functionality that is not already available from custom views and activities. For this reason, Loop is being refactored not use them.
 
-###
-
 [1]: https://en.wikipedia.org/wiki/Observer_pattern
 [2]: https://en.wikipedia.org/wiki/Command_pattern
 [3]: https://en.wikipedia.org/wiki/Composite_pattern
+[entrypoint]: https://en.wikipedia.org/wiki/Entry_point
