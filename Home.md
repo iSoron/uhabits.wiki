@@ -3,6 +3,7 @@
 ### User Guides
 
 * [Frequently asked questions][faq]
+* [[Integration with Tasker]]
 
 ### Developer Guides
 
