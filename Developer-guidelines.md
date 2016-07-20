@@ -18,7 +18,7 @@ At this point, you can open the project on Android Studio, and build it from the
 The generated APK will be located in `app/build/outputs/apk/`. It can be
 installed on the device through [adb][adb]:
 
-    adb install app/build/outputs/apk/app-debug.apk
+    adb install -r app/build/outputs/apk/app-debug.apk
 
 [sdk]: https://developer.android.com/sdk/installing/index.html?pkg=studio
 [adb]: https://developer.android.com/tools/help/adb.html
