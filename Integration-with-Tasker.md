@@ -2,7 +2,9 @@
 
 [Tasker][1] is an Android app that performs tasks automatically based on triggers. By using it together with Loop Habit Tracker, it is possible, for example, to add or remove checkmarks automatically upon arriving a certain place, upon scanning an NFC tag, or after receiving a text message.
 
-## Tutorial
+Note: Although this page describes how to configure Tasker, many other automation apps (such as [Locale][2] and [Automate][3]) support Tasker Plugins, and should also work equally well with Loop.
+
+## Tasker Tutorial
 
 Next, we describe how to configure Tasker to add checkmark to a certain habit whenever the screen is turned on. By modifying the first few steps of this tutorial, you can add checkmarks upon other events.
 
@@ -47,3 +49,5 @@ Next, we describe how to configure Tasker to add checkmark to a certain habit wh
 9. We are done. Close Tasker, turn off the screen of your phone, turn it back on, then open Loop Habit Tracker. A checkmark should have been automatically added to the habit selected.
 
 [1]: https://play.google.com/store/apps/details?id=net.dinglisch.android.taskerm&hl=en
+[2]: https://play.google.com/store/apps/details?id=com.twofortyfouram.locale&hl=en
+[3]: https://play.google.com/store/apps/details?id=com.llamalab.automate&hl=en
