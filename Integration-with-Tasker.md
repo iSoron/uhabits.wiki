@@ -1,30 +1,49 @@
 **NOTE: This page describes a feature that is not available yet.**
 
-[Tasker][1] is an Android app which performs tasks automatically based on triggers. By using Tasker together with Loop Habit Tracker, it is possible, for example, to add or remove checkmarks automatically upon arriving a certain place, upon scanning an NFC tag, or after receiving an SMS.
+[Tasker][1] is an Android app that performs tasks automatically based on triggers. By using it together with Loop Habit Tracker, it is possible, for example, to add or remove checkmarks automatically upon arriving a certain place, upon scanning an NFC tag, or after receiving a text message.
 
-All actions for controlling Loop are based on Intents. To create an intent task in Tasker, first create an empty task, press the plus button, select `System` and `Send Intent`. Fill the form according to the instructions below. Any field not specified should be left blank. The number in the `data` field corresponds to the id number of the habit, which can be seen in the statistics page.
+## Tutorial
 
-## Available actions
+Next, we describe how to configure Tasker to add checkmark to a certain habit whenever the screen is turned on. By modifying the first few steps of this tutorial, you can add checkmarks upon other events.
 
-### Add checkmark
+1. Open Tasker, click on the "+" button on the lower right corner, then click on "Event".
+  
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_01.png)
 
-* Action: `org.isoron.uhabits.ACTION_ADD_REPETITION`
-* Cat: Default
-* Data: `content://org.isoron.uhabits/habits/4`
-* Target: Broadcast receiver
+2. Click on "Display", then "Display On", then press the back button, on the top left corner of the screen.
 
-### Remove checkmark
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_02.png)
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_03.png)
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_04.png)
 
-* Action: `org.isoron.uhabits.ACTION_REMOVE_REPETITION`
-* Cat: Default
-* Data: `content://org.isoron.uhabits/habits/4`
-* Target: Broadcast receiver
+3. Press "New Task", then click on the checkmark.
 
-### Toggle checkmark
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_05.png)
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_06.png)
 
-* Action: `org.isoron.uhabits.ACTION_TOGGLE_REPETITION`
-* Cat: Default
-* Data: `content://org.isoron.uhabits/habits/4`
-* Target: Broadcast receiver
+4. Click the "+" button.
+
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_07.png)
+
+5. Click "Plugin", then "Habits".
+
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_08.png)
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_09.png)
+
+6. Click the pencil icon on the upper right corner.
+
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_10.png)
+
+7. Select the desired action (in this case, "check") and the habit, then click "save".
+
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_11.png)
+
+8. Click the back button two times, to return to the main screen.
+
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_12.png)
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_13.png)
+  ![](https://github.com/iSoron/uhabits/blob/dev/screenshots/tasker/thumbs/tasker_14.png)
+
+9. We are done. Close Tasker, turn off the screen of your phone, turn it back on, then open Loop Habit Tracker. A checkmark should have been automatically added to the habit selected.
 
 [1]: https://play.google.com/store/apps/details?id=net.dinglisch.android.taskerm&hl=en
