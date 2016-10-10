@@ -1,4 +1,4 @@
-**NOTE: This page describes a feature that is only available in the beta version (1.6.0)**
+**NOTE: This page describes a feature that is only available in the beta version (1.6+)**
 
 [Tasker][1] is an Android app that performs tasks automatically based on triggers. By using it together with Loop Habit Tracker, it is possible, for example, to add or remove checkmarks automatically upon arriving a certain place, upon scanning an NFC tag, or after receiving a text message.
 
