@@ -9,7 +9,6 @@ To build this app from the source code, first you will need to download and inst
 
     git clone https://github.com/iSoron/uhabits.git
     cd uhabits
-    git submodule update --init
 
 At this point, you can open the project on Android Studio, and build it from there. If you would like to build the app from the command line, run:
 
