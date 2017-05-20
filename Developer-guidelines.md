@@ -1,5 +1,3 @@
-# Developer guidelines
-
 This page tells you how to build the app from the source code, and other things you
 need to know to contribute with source code.
 
