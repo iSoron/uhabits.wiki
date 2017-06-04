@@ -11,6 +11,5 @@
 * [[Application architecture]]
 * [[Code style guidelines]]
 * [[Issue Tracker guidelines]]
-* [[FAQ for developers]]
 
 [faq]: http://loophabits.org/faq.html
