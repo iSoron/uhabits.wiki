@@ -31,6 +31,8 @@ First, you should create a fork of the official repository, by using the button 
 
 Even though a description is not required when creating a pull request, it is highly recommended that you write one. Try to explain, as clearly as you can, what issue are you trying to solve. If the solution is not trivial, try to explain roughly how does it work.
 
+## Branches
+
 This repository uses the [git-flow branching model][gitflow]. Basically, there are two main branches, `dev` and `master`. All the development takes place in the `dev` branch. After all the new features have been implemented and tested, they are merged into the `master` branch and a new version of the app is released. Therefore, you should submit your pull requests against the dev branch.
 
 [gitflow]: http://nvie.com/posts/a-successful-git-branching-model/
