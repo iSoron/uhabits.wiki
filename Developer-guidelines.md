@@ -20,7 +20,7 @@ installed on the device through [adb][adb].
 
 ## Implementing new features
 
-Before you start developing a new feature for the app, it is strongly recommended that you search the issue tracker first. Maybe the feature has been discussed before, and maybe it has been decided that it falls outside of the scope of the app. If you do not find anything, then you should create an issue yourself, to discuss the feature that you are proposing to implement and to let other developers know that there is someone working on it. We also have a Slack channel, for more real-time discussions. Send an email to dev@loophabits.org if you would like an invitation.
+Before you start developing a new feature for the app, it is strongly recommended that you search the issue tracker first. Maybe the feature has been discussed before, and maybe it has been decided that it falls outside of the scope of the app. If you do not find anything, then you should create an issue yourself, to discuss the feature that you are proposing to implement and to let other developers know that there is someone working on it.
 
 If you would like to contribute with something, but are out of ideas, have a look at the issue tracker. Tasks that are easier to implement have the green label *small-task*. Any issue that has not been assigned to anyone yet is free for anyone to pick. Leave a comment indicating your interest in implementing the feature, and feel free to ask for more details about the task.
 
