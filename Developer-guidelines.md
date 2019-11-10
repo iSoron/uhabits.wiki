@@ -1,22 +1,6 @@
-This page tells you how to build the app from the source code, and other things you
-need to know to contribute with source code.
+## Building from project
 
-## Building from the source code
-
-To build this app from the source code, first you will need to download and install [Android Studio 3.0+][sdk]. For more information about this step, please see the previous link. After Android Studio has been installed, you can run the following commands to obtain the source code.
-
-    git clone https://github.com/iSoron/uhabits.git
-    cd uhabits
-
-At this point, you can open the project on Android Studio, and build it from there. If you would like to build the app from the command line, run:
-
-    ./gradlew assembleDebug
-
-The generated APK will be located in `uhabits-android/build/outputs/apk/`. It can be
-installed on the device through [adb][adb].
-
-[sdk]: https://developer.android.com/studio/preview/index.html
-[adb]: https://developer.android.com/tools/help/adb.html
+Please see [DOCS.md](https://github.com/iSoron/uhabits/blob/dev/docs/BUILD.md) for build instructions.
 
 ## Implementing new features
 
