@@ -1,4 +1,4 @@
-## Building from project
+## Building project
 
 Please see [DOCS.md](https://github.com/iSoron/uhabits/blob/dev/docs/BUILD.md) for build instructions.
 
